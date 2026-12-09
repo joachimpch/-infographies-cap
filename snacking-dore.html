@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le snacking en boulangerie</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+:root { color-scheme: light;
+  --bg:#FFE9A6; --card:#FFF8E3; --inner:#FFFFFF; --ink:#4D3414; --title:#7A3C06; --accent:#F5A800; --accent-ink:#8A4A00; --on-accent:#3F2200;
+  --line:#F6D77A; --ring:#FFE49A; --tile:#FFEDB8; --spec:#FFD45C; --edge:#8A5A22; --ok:#2F7D32; --okbg:#E4F4DC; --ko:#B3312F; --kobg:#FCE3DF;
+  --r-card:28px; --r-inner:20px;
+  --shadow-s:0 4px 0 rgba(214,150,30,.30),0 10px 18px -8px rgba(180,110,10,.30);
+  --display:'Baloo 2','Trebuchet MS',system-ui,sans-serif; --body:'Nunito',system-ui,-apple-system,'Segoe UI',sans-serif; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--body); font-size:15px; line-height:1.6; padding:20px max(16px,env(safe-area-inset-right,0px)) 32px max(16px,env(safe-area-inset-left,0px));
+  background-image:radial-gradient(900px 420px at 15% 0%,rgba(255,255,255,.35),transparent 70%); }
+.wrap { max-width:900px; margin:0 auto; display:grid; gap:18px; }
+.wrap > * { min-width:0; }
+h1,h2,h3 { font-family:var(--display); text-wrap:balance; margin:0; }
+h1 { color:var(--title); font-size:clamp(1.9rem,6vw,2.6rem); line-height:1.1; font-weight:800; }
+h2 { color:var(--title); font-size:1.3rem; font-weight:800; display:flex; align-items:center; gap:10px; }
+h2::after { content:""; flex:1; height:6px; border-radius:6px; background:repeating-linear-gradient(90deg,var(--line) 0 14px,transparent 14px 22px); }
+h3 { color:var(--title); font-size:1.15rem; font-weight:700; }
+p { margin:0; }
+.hero { background:var(--card); border-radius:var(--r-card); padding:18px 22px; text-align:center; box-shadow:var(--shadow-s); display:grid; gap:6px; }
+.sub { color:var(--accent-ink); font-weight:700; font-size:1.05rem; text-wrap:balance; }
+section { background:var(--card); border-radius:var(--r-card); padding:20px; box-shadow:var(--shadow-s); display:grid; gap:12px; align-content:start; }
+section > * { min-width:0; }
+.hint { font-size:.84rem; font-weight:700; color:var(--accent-ink); }
+button { font:inherit; color:inherit; }
+
+/* Vitrine */
+.case { background:linear-gradient(180deg,#FFFDF4,#FFF3CC); border:3px solid var(--edge); border-radius:22px; padding:12px 12px 6px; display:grid; gap:4px; position:relative; box-shadow:inset 0 0 0 4px rgba(255,255,255,.7); }
+.shelf { display:grid; gap:6px; }
+.shelf-l { font-size:.76rem; font-weight:800; letter-spacing:.05em; text-transform:uppercase; color:var(--accent-ink); padding-left:4px; }
+.row { display:grid; gap:10px; padding:4px 4px 12px; border-bottom:10px solid #D08A3C; border-radius:0 0 6px 6px; }
+.row.r5 { grid-template-columns:repeat(5,1fr); }
+.row.r3 { grid-template-columns:repeat(3,1fr); }
+.row + .shelf-l { margin-top:8px; }
+.prod { cursor:pointer; border:2px solid transparent; background:rgba(255,255,255,.75); border-radius:16px; padding:8px 4px 6px; display:grid; justify-items:center; gap:2px; min-height:92px; transition:transform .15s,border-color .2s,background .2s; }
+.prod:hover { transform:translateY(-3px); }
+.prod svg { width:54px; height:54px; }
+.prod span { font-weight:800; font-size:.8rem; line-height:1.15; text-align:center; text-wrap:balance; }
+.prod[aria-pressed="true"] { border-color:var(--accent); background:#fff; box-shadow:0 0 0 3px var(--ring); }
+.prod.seen::after { content:"✓"; }
+.prod:focus-visible,.opt:focus-visible,.btn:focus-visible { outline:3px solid var(--title); outline-offset:2px; }
+.label { background:var(--inner); border-radius:var(--r-inner); box-shadow:var(--shadow-s); border-left:8px solid var(--accent); padding:16px; display:grid; gap:10px; min-height:140px; align-content:start; }
+.label.empty { align-content:center; color:var(--accent-ink); font-weight:700; border-left-color:var(--line); }
+.label .top { display:flex; align-items:center; gap:12px; }
+.label .top svg { width:56px; height:56px; flex:none; }
+.label .what { font-size:.95rem; }
+.facts { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:6px 8px; }
+.facts li { background:var(--tile); border-radius:999px; padding:3px 12px; font-size:.84rem; font-weight:700; }
+.warn { background:var(--card); border-radius:12px; padding:9px 12px; border-left:5px solid #E5575F; font-size:.94rem; }
+.warn b { color:var(--ko); }
+
+/* Réflexes */
+.four { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+.rx { background:var(--inner); border-radius:var(--r-inner); box-shadow:var(--shadow-s); padding:12px; display:grid; gap:4px; align-content:start; }
+.rx b { font-family:var(--display); color:var(--title); font-size:1.02rem; }
+.rx p { font-size:.88rem; line-height:1.4; }
+.rx .em { font-size:1.6rem; line-height:1; }
+
+/* Coup de feu */
+.ticket { background:#fff; border-radius:var(--r-inner); box-shadow:var(--shadow-s); padding:16px 16px 14px; display:grid; gap:12px; position:relative; border-top:8px dotted var(--accent); }
+.tk-head { display:flex; justify-content:space-between; align-items:center; gap:10px; font-weight:800; font-size:.82rem; color:var(--accent-ink); letter-spacing:.04em; text-transform:uppercase; }
+.dots { display:flex; gap:6px; }
+.dots i { width:12px; height:12px; border-radius:50%; background:var(--line); display:block; }
+.dots i.on { background:var(--accent); box-shadow:0 0 0 2px var(--edge); }
+.dots i.ok { background:var(--ok); } .dots i.ko { background:var(--ko); }
+.q { font-family:var(--display); font-weight:700; font-size:1.12rem; line-height:1.3; color:var(--title); text-wrap:balance; }
+.opts { display:grid; gap:8px; }
+.opt { text-align:left; cursor:pointer; background:var(--card); border:2px solid var(--line); border-radius:14px; padding:10px 14px; font-weight:700; font-size:.94rem; min-height:46px; transition:background .2s,border-color .2s; }
+.opt:hover:not(:disabled) { border-color:var(--accent); }
+.opt:disabled { cursor:default; }
+.opt.good { background:var(--okbg); border-color:var(--ok); }
+.opt.bad { background:var(--kobg); border-color:var(--ko); }
+.fb { border-radius:12px; padding:10px 12px; font-size:.94rem; background:var(--tile); }
+.fb b { color:var(--title); }
+.btn { cursor:pointer; font-weight:800; border-radius:999px; border:2px solid var(--accent); background:var(--accent); color:var(--on-accent); padding:8px 20px; box-shadow:0 4px 0 rgba(150,90,0,.45); justify-self:start; }
+.btn.ghost { background:transparent; box-shadow:none; color:var(--accent-ink); }
+.btn:active { transform:translateY(3px); box-shadow:0 1px 0 rgba(150,90,0,.45); }
+.score { text-align:center; display:grid; gap:8px; justify-items:center; padding:6px 0; }
+.score .big { font-family:var(--display); font-size:2.4rem; font-weight:800; color:var(--title); line-height:1; }
+[hidden] { display:none !important; }
+
+.recap { background:var(--spec); }
+.recap h2::after { opacity:.35; background:repeating-linear-gradient(90deg,var(--edge) 0 14px,transparent 14px 22px); }
+.checks { list-style:none; margin:0; padding:0; display:grid; gap:8px; }
+.checks li { position:relative; padding-left:30px; font-weight:700; }
+.checks li::before { content:"✓"; position:absolute; left:0; top:1px; width:21px; height:21px; border-radius:50%; background:var(--title); color:var(--spec); font-size:.75rem; font-weight:800; display:grid; place-items:center; }
+.allerg { background:rgba(255,255,255,.6); border-radius:12px; padding:9px 12px; font-size:.9rem; }
+
+@media (max-width:720px) {
+  .row.r5 { grid-template-columns:repeat(3,1fr); }
+  .four { grid-template-columns:1fr 1fr; }
+  section { padding:16px; }
+}
+@media (max-width:380px) { .prod span { font-size:.74rem; } .prod svg { width:46px; height:46px; } }
+@media (prefers-reduced-motion:reduce) { * { transition:none !important; animation:none !important; } }
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="i-sand" viewBox="0 0 64 64"><path d="M8 28c0-9 11-15 24-15s24 6 24 15z" fill="#E9A64B" stroke="#8A5A22" stroke-width="2.5" stroke-linejoin="round"/><path d="M6 31h52c0 4-3 5-6 5H12c-3 0-6-1-6-5z" fill="#7CBF4B" stroke="#8A5A22" stroke-width="2"/><rect x="9" y="36" width="46" height="6" rx="2" fill="#F4A3A3" stroke="#8A5A22" stroke-width="2"/><path d="M10 42h44l-2 8c-.5 2-2 3-4 3H16c-2 0-3.500-1-4-3z" fill="#E9A64B" stroke="#8A5A22" stroke-width="2.500" stroke-linejoin="round"/><circle cx="22" cy="21" r="1.600" fill="#8A5A22"/><circle cx="32" cy="18" r="1.600" fill="#8A5A22"/><circle cx="42" cy="21" r="1.600" fill="#8A5A22"/></symbol>
+<symbol id="i-pani" viewBox="0 0 64 64"><rect x="5" y="22" width="54" height="22" rx="11" transform="rotate(-18 32 33)" fill="#F2C67A" stroke="#8A5A22" stroke-width="2.500"/><g stroke="#8A5A22" stroke-width="3" stroke-linecap="round" opacity=".75"><path d="M20 26l8 8"/><path d="M29 23l8 8"/><path d="M38 20l8 8"/></g><path d="M14 44c8 3 22 1 38-8" fill="none" stroke="#E5575F" stroke-width="3" stroke-linecap="round"/></symbol>
+<symbol id="i-croq" viewBox="0 0 64 64"><rect x="9" y="12" width="46" height="40" rx="9" fill="#E9A64B" stroke="#8A5A22" stroke-width="2.500"/><path d="M14 20h36v6c-4 0-4 5-8 5s-5-4-9-4-5 6-9 6-6-3-10-3z" fill="#FFD45C" stroke="#8A5A22" stroke-width="2" stroke-linejoin="round"/><g stroke="#8A5A22" stroke-width="2" opacity=".5" stroke-linecap="round"><path d="M16 42h12"/><path d="M34 44h14"/></g></symbol>
+<symbol id="i-quiche" viewBox="0 0 64 64"><circle cx="32" cy="32" r="24" fill="#E9A64B" stroke="#8A5A22" stroke-width="2.500"/><circle cx="32" cy="32" r="18" fill="#FFE49A" stroke="#8A5A22" stroke-width="2"/><circle cx="24" cy="26" r="4.500" fill="#7CBF4B" stroke="#8A5A22" stroke-width="1.500"/><circle cx="38" cy="25" r="4.500" fill="#7CBF4B" stroke="#8A5A22" stroke-width="1.500"/><circle cx="32" cy="37" r="4.500" fill="#7CBF4B" stroke="#8A5A22" stroke-width="1.500"/><circle cx="42" cy="36" r="3" fill="#fff" stroke="#8A5A22" stroke-width="1.500"/><circle cx="22" cy="38" r="3" fill="#fff" stroke="#8A5A22" stroke-width="1.500"/></symbol>
+<symbol id="i-foug" viewBox="0 0 64 64"><path d="M32 6c14 6 22 18 22 30 0 11-9 21-22 22C19 57 10 47 10 36 10 24 18 12 32 6z" fill="#F2C67A" stroke="#8A5A22" stroke-width="2.500" stroke-linejoin="round"/><g stroke="#8A5A22" stroke-width="3" stroke-linecap="round"><path d="M32 16v36"/><path d="M32 26l-10 8"/><path d="M32 26l10 8"/><path d="M32 38l-9 7"/><path d="M32 38l9 7"/></g><circle cx="22" cy="24" r="2.500" fill="#7CBF4B"/><circle cx="42" cy="22" r="2.500" fill="#7CBF4B"/></symbol>
+<symbol id="i-bagel" viewBox="0 0 64 64"><circle cx="32" cy="32" r="23" fill="#E9A64B" stroke="#8A5A22" stroke-width="2.500"/><circle cx="32" cy="32" r="8" fill="#FFF8E3" stroke="#8A5A22" stroke-width="2.500"/><g fill="#FFF3CC"><ellipse cx="16" cy="30" rx="2.500" ry="1.400"/><ellipse cx="24" cy="18" rx="2.500" ry="1.400" transform="rotate(40 24 18)"/><ellipse cx="42" cy="17" rx="2.500" ry="1.400" transform="rotate(-30 42 17)"/><ellipse cx="49" cy="33" rx="2.500" ry="1.400"/><ellipse cx="40" cy="48" rx="2.500" ry="1.400" transform="rotate(40 40 48)"/><ellipse cx="22" cy="46" rx="2.500" ry="1.400" transform="rotate(-30 22 46)"/></g></symbol>
+<symbol id="i-feuil" viewBox="0 0 64 64"><rect x="8" y="14" width="48" height="36" rx="8" fill="#F5CE7E" stroke="#8A5A22" stroke-width="2.500"/><g stroke="#C98A2E" stroke-width="2.500" stroke-linecap="round"><path d="M14 22h36"/><path d="M14 28h36"/><path d="M14 34h36"/><path d="M14 40h36"/></g><ellipse cx="32" cy="31" rx="13" ry="8" fill="#7CBF4B" stroke="#8A5A22" stroke-width="2"/><circle cx="27" cy="30" r="2" fill="#FFF8E3"/><circle cx="36" cy="32" r="2" fill="#FFF8E3"/></symbol>
+<symbol id="i-wrap" viewBox="0 0 64 64"><path d="M10 44c-3-10 4-24 16-30l22 26c-6 10-28 14-38 4z" fill="#F7E2B0" stroke="#8A5A22" stroke-width="2.500" stroke-linejoin="round"/><ellipse cx="38" cy="26" rx="14" ry="8" transform="rotate(50 38 26)" fill="#FFF8E3" stroke="#8A5A22" stroke-width="2.500"/><path d="M30 20c2-6 8-8 12-4" fill="none" stroke="#7CBF4B" stroke-width="4" stroke-linecap="round"/><path d="M34 27c3-1 6 1 7 4" fill="none" stroke="#E5575F" stroke-width="4" stroke-linecap="round"/></symbol>
+</defs></svg>
+
+<div class="wrap">
+<header class="hero"><h1>Le snacking en boulangerie</h1><p class="sub">Rapide, pratique, gourmand : découvrez la vitrine.</p></header>
+
+<section aria-labelledby="s1">
+<h2 id="s1">La vitrine</h2>
+<p class="hint">Touchez un produit pour lire son étiquette.</p>
+<div class="case" role="group" aria-label="Vitrine snacking">
+ <div class="shelf-l">Pain garni</div>
+ <div class="row r5" id="rowA"></div>
+ <div class="shelf-l">Pâte garnie</div>
+ <div class="row r3" id="rowB"></div>
+</div>
+<div class="label empty" id="label" aria-live="polite">👆 Choisissez un produit dans la vitrine.</div>
+</section>
+
+<section aria-labelledby="s2">
+<h2 id="s2">4 réflexes de garniture</h2>
+<div class="four">
+ <div class="rx"><span class="em" aria-hidden="true">🥒</span><b>Légumes</b><p>Riches en eau : on les précuit ou on les fait dégorger.</p></div>
+ <div class="rx"><span class="em" aria-hidden="true">🧀</span><b>Fromages</b><p>Pâte dure pour la cuisson. Fromage frais : bien dosé.</p></div>
+ <div class="rx"><span class="em" aria-hidden="true">🥓</span><b>Viandes</b><p>Bien cuites avant usage. Charcuterie : avec modération.</p></div>
+ <div class="rx"><span class="em" aria-hidden="true">🌶️</span><b>Épices</b><p>Dosées avec soin pour ne pas masquer les autres goûts.</p></div>
+</div>
+</section>
+
+<section aria-labelledby="s3">
+<h2 id="s3">Le coup de feu de midi</h2>
+<p class="hint">4 commandes à traiter. Une seule bonne réponse à chaque fois.</p>
+<div class="ticket" id="ticket">
+ <div class="tk-head"><span id="tkn">Commande 1 / 4</span><span class="dots" id="dots" aria-hidden="true"></span></div>
+ <div id="play">
+  <p class="q" id="q"></p>
+  <div class="opts" id="opts" role="group" aria-labelledby="q"></div>
+  <div class="fb" id="fb" hidden aria-live="polite"></div>
+  <button class="btn" id="next" hidden></button>
+ </div>
+ <div class="score" id="score" hidden>
+  <p class="big" id="sc"></p><p id="scm"></p>
+  <button class="btn ghost" id="again">Recommencer</button>
+ </div>
+</div>
+</section>
+
+<section class="recap" aria-labelledby="s4">
+<h2 id="s4">À retenir</h2>
+<ul class="checks">
+ <li>Le snacking se vend toute la journée, surtout le midi.</li>
+ <li>Légumes : précuits et égouttés. Fromage : adapté à la cuisson. Viande : bien cuite.</li>
+ <li>Au froid, étiqueté, allergènes signalés : c’est la règle.</li>
+</ul>
+<p class="allerg"><b>Allergènes fréquents en snacking :</b> gluten, œuf, lait, poisson, fruits à coque, sésame, moutarde.</p>
+</section>
+</div>
+
+<script>
+const P=[
+ {id:'sand',n:'Sandwich',row:'A',what:'Pain garni, souvent froid, à emporter.',facts:['Baguette ou pain','Garniture froide'],warn:'Les garnitures périssables restent au froid jusqu’au montage.'},
+ {id:'pani',n:'Panini',row:'A',what:'Petite baguette à l’huile d’olive, garnie puis grillée. Exemple : tomate, mozzarella, pesto.',facts:['Pâton 105 g','Baguette 18 cm','Pâte ≤ 24 °C','Apprêt 1 h à 28 °C','Four 240 °C, 6 à 8 min'],warn:'Au four, le pain reste blanc. Il se colore ensuite sous le gril (250 °C) ou à la poêle, 10 min.'},
+ {id:'croq',n:'Croque-monsieur',row:'A',what:'Jambon et fromage râpé, gratinés.',facts:['Jambon','Emmental râpé'],warn:'L’emmental fond bien. Le jambon est salé et gras : on le dose avec modération.'},
+ {id:'bagel',n:'Bagel',row:'A',what:'Petit pain en anneau, garni par exemple de saumon fumé.',facts:['Saumon fumé','Se garnit froid'],warn:'Le saumon fumé ne se cuit pas. Il reste au froid jusqu’au montage.'},
+ {id:'wrap',n:'Wrap · pita',row:'A',what:'Galette garnie et roulée ou ouverte. Exemple : kebab dans un pita.',facts:['Viande','Crudités','Sauce'],warn:'La viande doit être bien cuite avant usage. Une mauvaise température nuit à la conservation.'},
+ {id:'quiche',n:'Quiche · tarte salée',row:'B',what:'Pâte garnie d’un appareil salé. Exemple : courgettes et chèvre frais.',facts:['Pâte brisée','Légumes','Fromage'],warn:'Courgette, tomate, aubergine : précuire ou dégorger, puis égoutter. Sinon la pâte se détrempe.'},
+ {id:'foug',n:'Fougasse · focaccia',row:'B',what:'Pain plat garni, héritier des pains garnis de l’Antiquité. Exemple : noix et chèvre.',facts:['Pâte à pain','Huile d’olive','Fromage, noix'],warn:'Trop de fromage rend la pâte grasse : choisissez un fromage sec (comté, emmental) ou réduisez la quantité.'},
+ {id:'feuil',n:'Feuilleté salé',row:'B',what:'Pâte feuilletée garnie. Exemple : épinards.',facts:['Pâte feuilletée','Légumes','Fromage'],warn:'Les légumes riches en eau sont précuits et égouttés avant la garniture.'}
+];
+const ico=(id,c)=>`<svg ${c?'class="'+c+'"':''} viewBox="0 0 64 64" aria-hidden="true"><use href="#i-${id}"/></svg>`;
+const seen=new Set();
+function build(){
+ for(const p of P){
+  const b=document.createElement('button');b.className='prod';b.type='button';b.dataset.id=p.id;b.setAttribute('aria-pressed','false');
+  b.innerHTML=ico(p.id)+'<span>'+p.n+'</span>';
+  b.onclick=()=>show(p.id);
+  document.getElementById(p.row==='A'?'rowA':'rowB').appendChild(b);
+ }
+}
+function show(id){
+ const p=P.find(x=>x.id===id);
+ document.querySelectorAll('.prod').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.id===id)));
+ const l=document.getElementById('label');l.className='label';
+ l.innerHTML=`<div class="top">${ico(p.id)}<h3>${p.n}</h3></div><p class="what">${p.what}</p><ul class="facts">${p.facts.map(f=>'<li>'+f+'</li>').join('')}</ul><p class="warn"><b>À surveiller :</b> ${p.warn}</p>`;
+}
+const Q=[
+ {q:'Tarte courgettes et chèvre frais : la pâte risque de se détremper. Que faites-vous ?',o:['Je mets les courgettes crues, pour garder le croquant.','Je précuis ou je fais dégorger les courgettes, puis j’égoutte.','Je laisse faire : la cuisson règle le problème.'],a:1,e:'Les légumes crus rendent beaucoup d’eau, et la cuisson ne suffit pas à l’éliminer.'},
+ {q:'Votre focaccia garnie devient grasse et difficile à travailler après l’ajout du fromage. Quelle est la meilleure solution ?',o:['Ajouter de l’huile pour équilibrer.','Passer à un fromage plus sec (comté, emmental) ou en mettre moins.','Doubler la quantité de fromage.'],a:1,e:'Un fromage sec ou une quantité réduite limite le gras. Ajouter de l’huile l’aggrave.'},
+ {q:'Fougasse noix et chèvre : vous voulez des noix croquantes mais discrètes. Comment faites-vous ?',o:['Je les mets entières et crues avant la première levée.','Je les torréfie légèrement, les concasse, puis les ajoute après le premier pliage.','J’utilise seulement de la poudre de noix.'],a:1,e:'La torréfaction légère renforce le goût. Concassées et ajoutées après le premier pliage, les noix restent croquantes.'},
+ {q:'Bagel au saumon fumé : que faites-vous du saumon ?',o:['Je le cuis à cœur avant de garnir.','Je le garde au froid et je le pose tel quel, sans cuisson.','Je le sors de la chambre froide pour toute la matinée.'],a:1,e:'Le saumon fumé se consomme sans cuisson, mais reste un produit très périssable : au froid jusqu’au montage.'}
+];
+let i=0,sc=0,res=[];
+const $=id=>document.getElementById(id);
+function dots(){ $('dots').innerHTML=Q.map((_,k)=>`<i class="${res[k]||(k===i?'on':'')}"></i>`).join(''); }
+function ask(){
+ const x=Q[i];$('tkn').textContent=`Commande ${i+1} / ${Q.length}`;$('q').textContent=x.q;
+ $('opts').innerHTML='';$('fb').hidden=true;$('next').hidden=true;
+ x.o.forEach((t,k)=>{const b=document.createElement('button');b.className='opt';b.type='button';b.textContent=t;b.onclick=()=>answer(k);$('opts').appendChild(b);});
+ dots();
+}
+function answer(k){
+ const x=Q[i];const ok=k===x.a;if(ok)sc++;res[i]=ok?'ok':'ko';
+ [...$('opts').children].forEach((b,j)=>{b.disabled=true;if(j===x.a)b.classList.add('good');else if(j===k)b.classList.add('bad');});
+ $('fb').innerHTML=`<b>${ok?'Bien vu !':'Pas tout à fait.'}</b> ${x.e}`;$('fb').hidden=false;
+ const n=$('next');n.textContent=i<Q.length-1?'Commande suivante':'Voir mon score';n.hidden=false;n.focus();dots();
+}
+function next(){ if(i<Q.length-1){i++;ask();} else end(); }
+function end(){
+ $('play').hidden=true;$('score').hidden=false;$('tkn').textContent='Ticket de caisse';
+ $('sc').textContent=sc+' / '+Q.length;
+ $('scm').textContent=sc===Q.length?'Service parfait : la vitrine est entre de bonnes mains !':sc>=2?'Bon service. Relisez les étiquettes de la vitrine pour les points manqués.':'Retournez voir les étiquettes de la vitrine, puis retentez votre chance.';
+ dots();
+}
+$('next').onclick=next;
+$('again').onclick=()=>{i=0;sc=0;res=[];$('play').hidden=false;$('score').hidden=true;ask();};
+build();ask();
+</script>
+</body></html>
